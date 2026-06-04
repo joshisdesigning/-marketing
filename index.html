@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Joshi's Designing & Printing — Portfolio One-Pager</title>
+    <title>Joshi's Designing & Printing — Creative Marketing Agency</title>
     
     <style>
         /* Prevent Flash of Unstyled Content before Tailwind loads */
@@ -26,6 +26,17 @@
         }
         details > summary::-webkit-details-marker {
             display: none;
+        }
+
+        /* Continuous scrolling marquee animation */
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marquee 25s linear infinite;
         }
 
         /* Hide elements on print and expand all accordions for the PDF */
@@ -119,12 +130,19 @@
 </head>
 <body class="bg-cream-dark font-sans min-h-screen flex justify-center items-start py-0 sm:py-8 antialiased selection:bg-saffron selection:text-white text-charcoal">
 
-    <!-- Action Buttons for Interactive UX -->
+    <!-- Action Buttons for Interactive UX (Sticky on Scroll) -->
     <div class="fixed bottom-6 right-6 z-50 flex flex-col gap-3 no-print">
-        <button onclick="dialSupport()" class="bg-saffron text-white font-bold px-6 py-4 rounded-full flex items-center gap-2 shadow-brutal hover:-translate-y-1 hover:shadow-[6px_6px_0px_0px_rgba(26,26,26,1)] active:translate-y-1 active:shadow-none transition-all text-sm uppercase tracking-wider border-2 border-charcoal">
+        <!-- WhatsApp Button -->
+        <a href="http://wa.me/+918446321394" target="_blank" class="bg-[#25D366] text-white font-bold px-6 py-4 rounded-full flex items-center justify-center gap-2 shadow-brutal hover:-translate-y-1 hover:shadow-[6px_6px_0px_0px_rgba(26,26,26,1)] active:translate-y-1 active:shadow-none transition-all text-sm uppercase tracking-wider border-2 border-charcoal">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            WhatsApp
+        </a>
+        <!-- Call Button -->
+        <button onclick="dialSupport()" class="bg-saffron text-white font-bold px-6 py-4 rounded-full flex items-center justify-center gap-2 shadow-brutal hover:-translate-y-1 hover:shadow-[6px_6px_0px_0px_rgba(26,26,26,1)] active:translate-y-1 active:shadow-none transition-all text-sm uppercase tracking-wider border-2 border-charcoal">
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.3 11.3 0 005.455 5.455l.773-1.548a1 1 0 011.06-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path></svg>
             Call Now
         </button>
+        <!-- PDF Button -->
         <button onclick="window.print()" class="bg-cream border-2 border-charcoal text-charcoal px-6 py-3 rounded-full flex items-center justify-center gap-2 shadow-brutal hover:-translate-y-1 hover:shadow-[6px_6px_0px_0px_rgba(26,26,26,1)] active:translate-y-1 active:shadow-none transition-all text-xs uppercase tracking-wider font-bold">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
             Save PDF
@@ -143,13 +161,8 @@
             <!-- Top Header Action Row -->
             <div class="flex justify-between items-center mb-12 relative z-10">
                 <div class="flex items-center gap-3">
-                    <div class="w-12 h-12 rounded-xl border-2 border-charcoal bg-saffron flex items-center justify-center shadow-brutal-sm">
-                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M12 18a3.75 3.75 0 00.495-7.467 5.99 5.99 0 00-1.925 3.546 5.974 5.974 0 01-2.133-1A3.75 3.75 0 0012 18z"></path></svg>
-                    </div>
-                    <div>
-                        <h2 class="font-sans text-charcoal text-xl font-black uppercase tracking-tight leading-none">Joshi's</h2>
-                        <p class="text-[10px] uppercase tracking-[0.1em] text-charcoal/70 font-bold">Designing & Printing</p>
-                    </div>
+                    <!-- Updated Logo Image -->
+                    <img src="IMG-20260604-WA0023.jpg" alt="Joshi's Designing & Printing" class="h-12 sm:h-16 w-auto object-contain mix-blend-multiply">
                 </div>
 
                 <div class="border-2 border-charcoal px-4 py-2 rounded-full bg-cream-dark text-charcoal flex items-center gap-2 text-sm font-bold shadow-brutal-sm">
@@ -159,26 +172,74 @@
             </div>
 
             <!-- Hero Headlines -->
-            <div class="relative z-10 max-w-lg">
-                <p class="text-saffron font-bold text-sm tracking-widest uppercase mb-4">Complete Marketing Support</p>
-                
-                <h1 class="text-4xl sm:text-5xl font-black tracking-tighter text-charcoal leading-[1.05] uppercase">
-                    Good Design <br/>
-                    Gets <span class="bg-saffron text-white px-2 inline-block -skew-x-3 mt-1">Attention.</span>
+            <div class="relative z-10 max-w-xl">
+                <h1 class="text-4xl sm:text-6xl font-black tracking-tighter text-charcoal leading-[1.05] uppercase">
+                    Your Business <br/>
+                    Deserves to Be <br/>
+                    <span class="bg-saffron text-white px-2 inline-block -skew-x-3 mt-1">Impossible</span> <br/>
+                    to Ignore
                 </h1>
                 
-                <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-charcoal-light mt-3">
-                    Good Branding Keeps It.
-                </h2>
-                
-                <p class="text-charcoal-light font-medium mt-6 text-sm sm:text-base pr-4">
-                    Today, having a good business is not enough — people should also trust your brand and notice it online. That’s where we help.
+                <p class="text-charcoal-light font-medium mt-6 text-base sm:text-lg pr-4">
+                    Most businesses lose customers every day — not because their product is bad, but because nobody knows they exist. We change that.
                 </p>
+
+                <!-- Hero CTAs -->
+                <div class="mt-8 flex flex-wrap gap-4 no-print">
+                    <button onclick="dialSupport()" class="bg-charcoal text-white font-bold px-6 py-4 rounded-xl border-2 border-charcoal shadow-brutal-sm hover:bg-charcoal/90 transition-all text-sm uppercase tracking-wider">
+                        Get Your Free Audit →
+                    </button>
+                    <a href="#services" class="bg-white text-charcoal font-bold px-6 py-4 rounded-xl border-2 border-charcoal shadow-brutal-sm hover:bg-cream-dark transition-all text-sm uppercase tracking-wider flex items-center justify-center">
+                        See Solutions
+                    </a>
+                </div>
             </div>
         </header>
 
-        <!-- ==================== SECTION 2: NEW MESSAGE TRANSITION ==================== -->
-        <div class="bg-charcoal text-saffron py-12 px-6 sm:px-10 text-center relative z-10 print-break-avoid border-y-2 border-charcoal">
+        <!-- ==================== INFINITE MARQUEE TICKER ==================== -->
+        <div class="bg-saffron border-y-2 border-charcoal py-3 overflow-hidden whitespace-nowrap no-print relative z-20">
+            <div class="animate-marquee font-black text-xs uppercase tracking-widest text-charcoal flex gap-8">
+                <span>★ SOCIAL MEDIA GROWTH</span> <span>★ GOOGLE VISIBILITY</span> <span>★ MORE CUSTOMERS</span> <span>★ BRAND IDENTITY</span> <span>★ VIDEO MARKETING</span> <span>★ WHATSAPP CAMPAIGNS</span> <span>★ WEBSITE DEVELOPMENT</span> <span>★ PRINT & DESIGN</span>
+                <span>★ SOCIAL MEDIA GROWTH</span> <span>★ GOOGLE VISIBILITY</span> <span>★ MORE CUSTOMERS</span> <span>★ BRAND IDENTITY</span> <span>★ VIDEO MARKETING</span> <span>★ WHATSAPP CAMPAIGNS</span> <span>★ WEBSITE DEVELOPMENT</span> <span>★ PRINT & DESIGN</span>
+            </div>
+        </div>
+
+        <!-- ==================== SECTION 2: THE HARD TRUTH & STATS ==================== -->
+        <section class="py-12 px-6 sm:px-10 bg-cream-dark border-b-2 border-charcoal relative z-10 print-break-avoid">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 items-start">
+                <div>
+                    <p class="text-saffron font-bold text-xs uppercase tracking-widest mb-2">The Hard Truth</p>
+                    <h3 class="text-3xl sm:text-4xl font-black text-charcoal uppercase tracking-tight leading-none">
+                        Good Business.<br/>No Customers.<br/>Sound Familiar?
+                    </h3>
+                    <p class="text-charcoal-light text-sm mt-4 leading-relaxed font-medium">
+                        80% of customers search online before visiting any local business. If you're not showing up — on Google, on Instagram, on WhatsApp — your competitors are getting those customers instead.
+                    </p>
+                    <p class="text-charcoal-light text-sm mt-3 leading-relaxed font-medium">
+                        It's not about having the best product. It's about being found first, trusted immediately, and remembered always. That's exactly what we build for you.
+                    </p>
+                </div>
+                
+                <!-- Stats Blocks -->
+                <div class="space-y-4">
+                    <div class="bg-white border-2 border-charcoal rounded-2xl p-5 shadow-brutal-sm">
+                        <span class="text-3xl sm:text-4xl font-black text-saffron block leading-none">80%</span>
+                        <p class="text-xs font-bold text-charcoal/70 mt-1 uppercase">of buyers research online before making a purchase decision</p>
+                    </div>
+                    <div class="bg-white border-2 border-charcoal rounded-2xl p-5 shadow-brutal-sm">
+                        <span class="text-3xl sm:text-4xl font-black text-charcoal block leading-none">3 sec</span>
+                        <p class="text-xs font-bold text-charcoal/70 mt-1 uppercase">is all you get to make a first impression online — then they move on</p>
+                    </div>
+                    <div class="bg-white border-2 border-charcoal rounded-2xl p-5 shadow-brutal-sm">
+                        <span class="text-3xl sm:text-4xl font-black text-charcoal block leading-none">6×</span>
+                        <p class="text-xs font-bold text-charcoal/70 mt-1 uppercase">more likely customers choose a business with active social presence</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TRANSITION SECT ==================== -->
+        <div class="bg-charcoal text-saffron py-12 px-6 sm:px-10 text-center relative z-10 print-break-avoid">
             <h3 class="text-3xl sm:text-5xl font-black uppercase tracking-tighter leading-none">
                 Free Up Your Time.<br/>
                 <span class="text-cream">Focus on Growth.</span>
@@ -189,9 +250,10 @@
         </div>
 
         <!-- ==================== SECTION 3: SERVICES ACCORDION ==================== -->
-        <section class="relative py-12 px-6 sm:px-10 bg-cream z-10">
+        <section id="services" class="relative py-12 px-6 sm:px-10 bg-cream z-10 border-t-2 border-charcoal">
             <div class="mb-10 text-center">
-                <h3 class="font-black text-charcoal text-3xl uppercase tracking-tight">Our Services</h3>
+                <p class="text-saffron font-bold text-xs uppercase tracking-widest mb-1">What We Do</p>
+                <h3 class="font-black text-charcoal text-3xl uppercase tracking-tight">Everything Your Brand Needs to Win</h3>
                 <p class="text-sm font-bold text-charcoal/60 mt-1 uppercase">Click any service to learn more</p>
             </div>
 
@@ -201,153 +263,278 @@
                 <!-- 1 -->
                 <details class="group bg-white rounded-2xl border-2 border-charcoal shadow-brutal transition-all duration-300 open:bg-cream-dark">
                     <summary class="flex justify-between items-center font-black text-sm sm:text-lg p-5 cursor-pointer uppercase select-none">
-                        <span class="flex items-center gap-3"><span class="text-saffron text-xl">✨</span> Social Media Handling</span>
+                        <span class="flex items-center gap-3"><span class="text-xl">📱</span> Social Media Handling</span>
                         <span class="transition group-open:rotate-180 text-saffron border-2 border-charcoal rounded-full p-1 bg-white">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path></svg>
                         </span>
                     </summary>
                     <div class="px-5 pb-5 pt-2 text-sm font-medium text-charcoal-light border-t-2 border-charcoal/10">
-                        We build a loyal local following and keep your audience engaged with consistent, high-quality content tailored strictly to your brand's voice.
+                        <p class="font-bold text-charcoal mb-2">Daily content, creative promotional posts, reels, and stories.</p>
+                        Your brand stays active and relevant even when you're busy running your business.
+                        <span class="block mt-2 text-saffron font-black text-xs uppercase">→ More followers, more inquiries</span>
                     </div>
                 </details>
 
                 <!-- 2 -->
                 <details class="group bg-white rounded-2xl border-2 border-charcoal shadow-brutal transition-all duration-300 open:bg-cream-dark">
                     <summary class="flex justify-between items-center font-black text-sm sm:text-lg p-5 cursor-pointer uppercase select-none">
-                        <span class="flex items-center gap-3"><span class="text-saffron text-xl">✨</span> Creative Designs & Posts</span>
+                        <span class="flex items-center gap-3"><span class="text-xl">📍</span> Google My Business Management</span>
                         <span class="transition group-open:rotate-180 text-saffron border-2 border-charcoal rounded-full p-1 bg-white">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path></svg>
                         </span>
                     </summary>
                     <div class="px-5 pb-5 pt-2 text-sm font-medium text-charcoal-light border-t-2 border-charcoal/10">
-                        Thumb-stopping graphics and promotional posts that highlight your offers, grab attention immediately, and make your business look premium.
+                        <p class="font-bold text-charcoal mb-2">Google Presence setup + management.</p>
+                        When someone searches for your service in your city, you show up at the top.
+                        <span class="block mt-2 text-saffron font-black text-xs uppercase">→ Walk-ins from Google searches</span>
                     </div>
                 </details>
 
                 <!-- 3 -->
                 <details class="group bg-white rounded-2xl border-2 border-charcoal shadow-brutal transition-all duration-300 open:bg-cream-dark">
                     <summary class="flex justify-between items-center font-black text-sm sm:text-lg p-5 cursor-pointer uppercase select-none">
-                        <span class="flex items-center gap-3"><span class="text-saffron text-xl">✨</span> Google My Business</span>
+                        <span class="flex items-center gap-3"><span class="text-xl">🎯</span> Ads Management & Promotion</span>
                         <span class="transition group-open:rotate-180 text-saffron border-2 border-charcoal rounded-full p-1 bg-white">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path></svg>
                         </span>
                     </summary>
                     <div class="px-5 pb-5 pt-2 text-sm font-medium text-charcoal-light border-t-2 border-charcoal/10">
-                        Dominate local search results. When customers nearby search for your services, we ensure your business ranks at the top with a fully optimized profile.
+                        <p class="font-bold text-charcoal mb-2">Google & Meta campaigns targeted at exactly the right people.</p>
+                        Filtered completely by location, age, and explicit interests. Every rupee tracked and justified.
+                        <span class="block mt-2 text-saffron font-black text-xs uppercase">→ Measurable ROI on ad spend</span>
                     </div>
                 </details>
 
                 <!-- 4 -->
                 <details class="group bg-white rounded-2xl border-2 border-charcoal shadow-brutal transition-all duration-300 open:bg-cream-dark">
                     <summary class="flex justify-between items-center font-black text-sm sm:text-lg p-5 cursor-pointer uppercase select-none">
-                        <span class="flex items-center gap-3"><span class="text-saffron text-xl">✨</span> WhatsApp Marketing</span>
+                        <span class="flex items-center gap-3"><span class="text-xl">💬</span> WhatsApp Marketing</span>
                         <span class="transition group-open:rotate-180 text-saffron border-2 border-charcoal rounded-full p-1 bg-white">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path></svg>
                         </span>
                     </summary>
                     <div class="px-5 pb-5 pt-2 text-sm font-medium text-charcoal-light border-t-2 border-charcoal/10">
-                        Direct-to-phone marketing funnels and bulk messaging setups. Reach your customers instantly where they spend the most time.
+                        <p class="font-bold text-charcoal mb-2">Broadcast campaigns, offers, and automated customer follow-ups.</p>
+                        Sent efficiently to your existing customer base. The highest open rate of any channel in India.
+                        <span class="block mt-2 text-saffron font-black text-xs uppercase">→ Repeat customers & referrals</span>
                     </div>
                 </details>
 
                 <!-- 5 -->
                 <details class="group bg-white rounded-2xl border-2 border-charcoal shadow-brutal transition-all duration-300 open:bg-cream-dark">
                     <summary class="flex justify-between items-center font-black text-sm sm:text-lg p-5 cursor-pointer uppercase select-none">
-                        <span class="flex items-center gap-3"><span class="text-saffron text-xl">✨</span> Ads Management</span>
+                        <span class="flex items-center gap-3"><span class="text-xl">🎬</span> Reels & Video Marketing</span>
                         <span class="transition group-open:rotate-180 text-saffron border-2 border-charcoal rounded-full p-1 bg-white">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path></svg>
                         </span>
                     </summary>
                     <div class="px-5 pb-5 pt-2 text-sm font-medium text-charcoal-light border-t-2 border-charcoal/10">
-                        High-ROI Meta (Facebook/Instagram) and Google Ads campaigns strategically designed to bring in real leads and foot traffic, not just vanity metrics.
+                        <p class="font-bold text-charcoal mb-2">Short-form highly engaging videos that show your business in action.</p>
+                        The most shared, most trusted format online — and our production team handles all of it.
+                        <span class="block mt-2 text-saffron font-black text-xs uppercase">→ 10× more reach than static posts</span>
                     </div>
                 </details>
 
                 <!-- 6 -->
                 <details class="group bg-white rounded-2xl border-2 border-charcoal shadow-brutal transition-all duration-300 open:bg-cream-dark">
                     <summary class="flex justify-between items-center font-black text-sm sm:text-lg p-5 cursor-pointer uppercase select-none">
-                        <span class="flex items-center gap-3"><span class="text-saffron text-xl">✨</span> Branding & Identity</span>
+                        <span class="flex items-center gap-3"><span class="text-xl">🏷️</span> Branding & Business Identity</span>
                         <span class="transition group-open:rotate-180 text-saffron border-2 border-charcoal rounded-full p-1 bg-white">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path></svg>
                         </span>
                     </summary>
                     <div class="px-5 pb-5 pt-2 text-sm font-medium text-charcoal-light border-t-2 border-charcoal/10">
-                        Stand out from the crowd. We create striking logos, defining color palettes, and comprehensive brand guidelines that make your business unforgettable.
+                        Striking logo setups and full unified styling rules to ensure your local enterprise stands apart safely. Looking professional offline builds immense trust.
                     </div>
                 </details>
 
                 <!-- 7 -->
                 <details class="group bg-white rounded-2xl border-2 border-charcoal shadow-brutal transition-all duration-300 open:bg-cream-dark">
                     <summary class="flex justify-between items-center font-black text-sm sm:text-lg p-5 cursor-pointer uppercase select-none">
-                        <span class="flex items-center gap-3"><span class="text-saffron text-xl">✨</span> Reels & Video Marketing</span>
+                        <span class="flex items-center gap-3"><span class="text-xl">🖥️</span> Website Development</span>
                         <span class="transition group-open:rotate-180 text-saffron border-2 border-charcoal rounded-full p-1 bg-white">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path></svg>
                         </span>
                     </summary>
                     <div class="px-5 pb-5 pt-2 text-sm font-medium text-charcoal-light border-t-2 border-charcoal/10">
-                        Viral-style, short-form video content designed specifically for Instagram Reels and YouTube Shorts to rapidly capture the attention economy.
+                        Fast, custom responsive layouts designed to load cleanly within a fraction of a second, capturing active transactional queries easily.
                     </div>
                 </details>
 
                 <!-- 8 -->
                 <details class="group bg-white rounded-2xl border-2 border-charcoal shadow-brutal transition-all duration-300 open:bg-cream-dark">
                     <summary class="flex justify-between items-center font-black text-sm sm:text-lg p-5 cursor-pointer uppercase select-none">
-                        <span class="flex items-center gap-3"><span class="text-saffron text-xl">✨</span> Digital Marketing Solutions</span>
-                        <span class="transition group-open:rotate-180 text-saffron border-2 border-charcoal rounded-full p-1 bg-white">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path></svg>
-                        </span>
-                    </summary>
-                    <div class="px-5 pb-5 pt-2 text-sm font-medium text-charcoal-light border-t-2 border-charcoal/10">
-                        End-to-end, full-scale digital strategies combining content, SEO, and paid media to maximize your online footprint and revenue.
-                    </div>
-                </details>
-
-                <!-- 9 -->
-                <details class="group bg-white rounded-2xl border-2 border-charcoal shadow-brutal transition-all duration-300 open:bg-cream-dark">
-                    <summary class="flex justify-between items-center font-black text-sm sm:text-lg p-5 cursor-pointer uppercase select-none">
-                        <span class="flex items-center gap-3"><span class="text-saffron text-xl">✨</span> Website Development</span>
-                        <span class="transition group-open:rotate-180 text-saffron border-2 border-charcoal rounded-full p-1 bg-white">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path></svg>
-                        </span>
-                    </summary>
-                    <div class="px-5 pb-5 pt-2 text-sm font-medium text-charcoal-light border-t-2 border-charcoal/10">
-                        Fast, mobile-first, and highly optimized websites that serve as your 24/7 digital storefront, turning visitors into paying customers.
-                    </div>
-                </details>
-
-                <!-- 10 -->
-                <details class="group bg-white rounded-2xl border-2 border-charcoal shadow-brutal transition-all duration-300 open:bg-cream-dark">
-                    <summary class="flex justify-between items-center font-black text-sm sm:text-lg p-5 cursor-pointer uppercase select-none">
-                        <span class="flex items-center gap-3"><span class="text-saffron text-xl">✨</span> Printing Services</span>
+                        <span class="flex items-center gap-3"><span class="text-xl">🖨️</span> Printing Services</span>
                         <span class="transition group-open:rotate-180 text-saffron border-2 border-charcoal rounded-full p-1 bg-white">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path></svg>
                         </span>
                     </summary>
                     <div class="px-5 pb-5 pt-2 text-sm font-medium text-charcoal border-t-2 border-charcoal/10">
-                        Premium physical marketing materials for your offline presence. We provide:
-                        <ul class="mt-3 grid grid-cols-2 gap-2 text-charcoal-light list-disc pl-4">
+                        Premium printing pipelines with complete asset versatility:
+                        <ul class="mt-3 grid grid-cols-2 gap-2 text-charcoal-light list-disc pl-4 font-bold">
                             <li>Stationery</li>
                             <li>Visiting Cards</li>
                             <li>Banners & Flex</li>
-                            <li>Flyers (1-color & Multi)</li>
+                            <li>Flyers (Single & Multi Color)</li>
                             <li>Light Boards</li>
                             <li>Prescription Pads</li>
                             <li>Brochures & More</li>
                         </ul>
+                        <span class="block mt-3 text-saffron font-black text-xs uppercase">→ A brand that commands premium pricing</span>
                     </div>
                 </details>
 
             </div>
         </section>
 
+        <!-- ==================== SECTION 4: HOW IT WORKS ==================== -->
+        <section class="py-12 px-6 sm:px-10 bg-cream-dark border-y-2 border-charcoal relative z-10 print-break-avoid">
+            <div class="mb-10 text-center">
+                <p class="text-saffron font-bold text-xs uppercase tracking-widest mb-1">Our Strategy</p>
+                <h3 class="font-black text-charcoal text-3xl uppercase tracking-tight">Simple for You. Powerful for Your Business.</h3>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+                <div class="bg-white border-2 border-charcoal rounded-2xl p-5 shadow-brutal-sm">
+                    <span class="text-xs font-black bg-saffron text-white px-2 py-1 border-2 border-charcoal rounded-md inline-block mb-3">01</span>
+                    <h4 class="font-black uppercase text-base text-charcoal mb-1">Free Audit</h4>
+                    <p class="text-xs text-charcoal-light font-medium">We review your current online presence — Google, Instagram, website — and show you exactly where you're losing customers.</p>
+                </div>
+                <div class="bg-white border-2 border-charcoal rounded-2xl p-5 shadow-brutal-sm">
+                    <span class="text-xs font-black bg-charcoal text-white px-2 py-1 rounded-md inline-block mb-3">02</span>
+                    <h4 class="font-black uppercase text-base text-charcoal mb-1">Custom Plan</h4>
+                    <p class="text-xs text-charcoal-light font-medium">No templates. We build a marketing plan specific to your business type, location, and target customers.</p>
+                </div>
+                <div class="bg-white border-2 border-charcoal rounded-2xl p-5 shadow-brutal-sm">
+                    <span class="text-xs font-black bg-charcoal text-white px-2 py-1 rounded-md inline-block mb-3">03</span>
+                    <h4 class="font-black uppercase text-base text-charcoal mb-1">We Execute</h4>
+                    <p class="text-xs text-charcoal-light font-medium">Our team handles everything. You focus on your business. We handle content, ads, Google, WhatsApp — all of it.</p>
+                </div>
+                <div class="bg-white border-2 border-charcoal rounded-2xl p-5 shadow-brutal-sm">
+                    <span class="text-xs font-black bg-charcoal text-white px-2 py-1 rounded-md inline-block mb-3">04</span>
+                    <h4 class="font-black uppercase text-base text-charcoal mb-1">You Grow</h4>
+                    <p class="text-xs text-charcoal-light font-medium">Monthly reports showing real numbers — followers, reach, leads, and ROI. No confusion, no excuses.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 5: CLIENT RESULTS ==================== -->
+        <section class="py-12 px-6 sm:px-10 bg-cream relative z-10 print-break-avoid">
+            <div class="mb-10 text-center">
+                <p class="text-saffron font-bold text-xs uppercase tracking-widest mb-1">Client Results</p>
+                <h3 class="font-black text-charcoal text-3xl uppercase tracking-tight">Real Businesses. Real Growth.</h3>
+            </div>
+
+            <div class="space-y-6 max-w-2xl mx-auto">
+                <!-- Case 1 -->
+                <div class="bg-white border-2 border-charcoal rounded-3xl p-6 shadow-brutal flex flex-col sm:flex-row gap-6 items-start sm:items-center">
+                    <div class="sm:w-1/3 flex-shrink-0 text-center sm:text-left">
+                        <span class="text-xs font-black tracking-wider uppercase text-charcoal/60 block mb-1">Local Restaurant · Airoli</span>
+                        <span class="text-4xl font-black text-saffron block leading-none">3.2×</span>
+                        <span class="text-[10px] font-black uppercase text-charcoal/80 block mt-1">Order Increase</span>
+                    </div>
+                    <div class="border-t-2 sm:border-t-0 sm:border-l-2 border-charcoal/10 pt-4 sm:pt-0 sm:pl-6">
+                        <p class="italic text-sm text-charcoal font-medium">"We used to get maybe 20 calls a week. Now it's over 60, and most of them mention finding us on Google."</p>
+                    </div>
+                </div>
+
+                <!-- Case 2 -->
+                <div class="bg-white border-2 border-charcoal rounded-3xl p-6 shadow-brutal flex flex-col sm:flex-row gap-6 items-start sm:items-center">
+                    <div class="sm:w-1/3 flex-shrink-0 text-center sm:text-left">
+                        <span class="text-xs font-black tracking-wider uppercase text-charcoal/60 block mb-1">Clothing Boutique · Thane</span>
+                        <span class="text-4xl font-black text-charcoal block leading-none">₹2.4L</span>
+                        <span class="text-[10px] font-black uppercase text-charcoal/80 block mt-1">Direct Campaign Sales</span>
+                    </div>
+                    <div class="border-t-2 sm:border-t-0 sm:border-l-2 border-charcoal/10 pt-4 sm:pt-0 sm:pl-6">
+                        <p class="italic text-sm text-charcoal font-medium">"I sent one message to 800 customers. 140 visited the store. That's not possible without them."</p>
+                    </div>
+                </div>
+
+                <!-- Case 3 -->
+                <div class="bg-white border-2 border-charcoal rounded-3xl p-6 shadow-brutal flex flex-col sm:flex-row gap-6 items-start sm:items-center">
+                    <div class="sm:w-1/3 flex-shrink-0 text-center sm:text-left">
+                        <span class="text-xs font-black tracking-wider uppercase text-charcoal/60 block mb-1">Clinic · Badlapur</span>
+                        <span class="text-4xl font-black text-charcoal block leading-none">5×</span>
+                        <span class="text-[10px] font-black uppercase text-charcoal/80 block mt-1">More Google Reviews</span>
+                    </div>
+                    <div class="border-t-2 sm:border-t-0 sm:border-l-2 border-charcoal/10 pt-4 sm:pt-0 sm:pl-6">
+                        <p class="italic text-sm text-charcoal font-medium">"Patients now tell me they chose us because of our reviews. That never happened before."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 6: INVESTMENT PRICING ==================== -->
+        <section class="py-12 px-6 sm:px-10 bg-cream-dark border-t-2 border-charcoal relative z-10 print-break-avoid">
+            <div class="mb-10 text-center">
+                <p class="text-saffron font-bold text-xs uppercase tracking-widest mb-1">Investment</p>
+                <h3 class="font-black text-charcoal text-3xl uppercase tracking-tight">Plans Built for Indian Businesses</h3>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 items-stretch max-w-5xl mx-auto">
+                <!-- Tier 1 -->
+                <div class="bg-white border-2 border-charcoal rounded-3xl p-6 shadow-brutal flex flex-col justify-between">
+                    <div>
+                        <h4 class="text-2xl font-black uppercase text-charcoal mb-2">Starter</h4>
+                        <p class="text-xs font-semibold text-charcoal-light mb-6 uppercase tracking-wider">Best for: Small businesses</p>
+                        <ul class="space-y-2 text-xs font-bold text-charcoal pr-2 border-t-2 border-charcoal/5 pt-4">
+                            <li class="flex items-center gap-2">✔ Posts/month (IG+FB): 10</li>
+                            <li class="flex items-center gap-2">✔ Reels/month: 2</li>
+                            <li class="flex items-center gap-2">✔ WhatsApp marketing: 1</li>
+                            <li class="flex items-center gap-2">✔ Strategy calls: Monthly</li>
+                        </ul>
+                    </div>
+                    <button onclick="dialSupport()" class="w-full mt-8 bg-cream border-2 border-charcoal text-charcoal font-black py-3 rounded-xl uppercase tracking-wider text-xs shadow-brutal-sm hover:bg-cream-dark transition-all">Get Started</button>
+                </div>
+
+                <!-- Tier 2 (Featured) -->
+                <div class="bg-charcoal text-white border-2 border-charcoal rounded-3xl p-6 shadow-brutal flex flex-col justify-between relative transform sm:-translate-y-2">
+                    <span class="absolute top-0 right-6 transform -translate-y-1/2 bg-saffron text-charcoal font-black text-[10px] uppercase tracking-widest px-3 py-1 rounded-full border-2 border-charcoal">Most Popular</span>
+                    <div>
+                        <h4 class="text-2xl font-black uppercase text-saffron mb-6">Growth</h4>
+                        <ul class="space-y-2 text-xs font-medium text-cream border-t-2 border-white/10 pt-4">
+                            <li class="flex items-center gap-2 text-saffron font-bold">✔ Posts/month (IG+FB): 15</li>
+                            <li class="flex items-center gap-2 text-saffron font-bold">✔ Reels/month: 4</li>
+                            <li class="flex items-center gap-2 text-saffron font-bold">✔ Meta Ads campaigns: Up to 3</li>
+                            <li class="flex items-center gap-2">✔ WhatsApp marketing: 2/month</li>
+                            <li class="flex items-center gap-2 text-cream/60">✔ Influencer tie-ups: Paid separately</li>
+                            <li class="flex items-center gap-2">✔ Pro video shoots: 1 every 2 months</li>
+                            <li class="flex items-center gap-2">✔ Strategy calls: Bi-weekly</li>
+                            <li class="flex items-center gap-2">✔ Review generation: Basic</li>
+                        </ul>
+                    </div>
+                    <button onclick="dialSupport()" class="w-full mt-8 bg-saffron border-2 border-charcoal text-charcoal font-black py-3 rounded-xl uppercase tracking-wider text-xs shadow-brutal-sm hover:bg-saffron-hover transition-all">Get Started</button>
+                </div>
+
+                <!-- Tier 3 -->
+                <div class="bg-white border-2 border-charcoal rounded-3xl p-6 shadow-brutal flex flex-col justify-between">
+                    <div>
+                        <h4 class="text-2xl font-black uppercase text-charcoal mb-2">Full Brand</h4>
+                        <p class="text-xs font-semibold text-charcoal-light mb-6 uppercase tracking-wider">For established businesses.</p>
+                        <ul class="space-y-2 text-xs font-bold text-charcoal pr-2 border-t-2 border-charcoal/5 pt-4">
+                            <li class="flex items-center gap-2">✔ Everything in Growth</li>
+                            <li class="flex items-center gap-2 text-saffron">✔ Website development</li>
+                            <li class="flex items-center gap-2 text-saffron">✔ Video production (2/month)</li>
+                            <li class="flex items-center gap-2">✔ Full print collateral</li>
+                            <li class="flex items-center gap-2">✔ Dedicated account manager</li>
+                        </ul>
+                    </div>
+                    <button onclick="dialSupport()" class="w-full mt-8 bg-cream border-2 border-charcoal text-charcoal font-black py-3 rounded-xl uppercase tracking-wider text-xs shadow-brutal-sm hover:bg-cream-dark transition-all">Let's Talk</button>
+                </div>
+            </div>
+        </section>
+
         <!-- Divider -->
         <div class="h-1 bg-charcoal w-full relative z-10"></div>
 
-        <!-- ==================== SECTION 4: OUTCOMES & CTA ==================== -->
+        <!-- ==================== SECTION 7: OUTCOMES & CTA ==================== -->
         <footer class="bg-saffron text-charcoal pt-12 pb-12 px-6 sm:px-10 text-center relative overflow-hidden print-break-avoid">
             
             <div class="relative z-10 max-w-lg mx-auto">
-                <h4 class="text-2xl font-black uppercase tracking-tight mb-6">
+                <h4 class="text-3xl font-black uppercase tracking-tight mb-2">Stop Losing Customers to Competitors</h4>
+                <p class="text-xs uppercase font-black tracking-widest text-charcoal/70 mb-6">Book a free 15-minute audit. We'll show you exactly where your business is losing visibility — and how to fix it.</p>
+                
+                <h4 class="text-xl font-black uppercase tracking-tight mb-4">
                     We help businesses create:
                 </h4>
                 
@@ -366,20 +553,20 @@
                     </div>
                 </div>
 
-                <p class="text-charcoal font-bold text-sm sm:text-base mb-8 px-4">
-                    Whether your business is small or established, we provide complete marketing support to help your brand stand out professionally.
-                </p>
-
-                <!-- Massive Brutalist Button -->
-                <button onclick="dialSupport()" class="group w-full sm:w-auto inline-flex flex-col items-center justify-center bg-charcoal border-2 border-transparent text-white px-8 py-5 rounded-2xl shadow-[6px_6px_0px_0px_rgba(255,255,255,1)] hover:translate-y-1 hover:shadow-[2px_2px_0px_0px_rgba(255,255,255,1)] active:translate-y-2 active:shadow-none transition-all">
-                    <span class="text-cream uppercase tracking-widest text-[10px] font-black">We would love to work with you 🤝</span>
-                    <span class="text-2xl sm:text-3xl font-black tracking-tighter mt-1">
-                        Call 8446321394
-                    </span>
-                </button>
+                <!-- Massive Brutalist Buttons Split -->
+                <div class="flex flex-col sm:flex-row gap-4 no-print mb-10">
+                    <button onclick="dialSupport()" class="group flex-1 inline-flex flex-col items-center justify-center bg-charcoal text-white px-6 py-4 rounded-xl border-2 border-transparent shadow-brutal-sm hover:translate-y-0.5 transition-all">
+                        <span class="text-[10px] font-black tracking-widest uppercase text-cream/70">Direct Response</span>
+                        <span class="text-lg font-black uppercase mt-0.5">Call Us Now</span>
+                    </button>
+                    <a href="http://wa.me/+918446321394" target="_blank" class="group flex-1 inline-flex flex-col items-center justify-center bg-white text-charcoal px-6 py-4 rounded-xl border-2 border-charcoal shadow-brutal-sm hover:translate-y-0.5 transition-all">
+                        <span class="text-[10px] font-black tracking-widest uppercase text-charcoal/60">Instant Booking</span>
+                        <span class="text-lg font-black uppercase mt-0.5">WhatsApp Us Now</span>
+                    </a>
+                </div>
 
                 <!-- Social Links -->
-                <div class="mt-10 flex justify-center gap-4 no-print">
+                <div class="mt-4 flex justify-center gap-4 no-print">
                     <!-- Instagram -->
                     <a href="https://www.instagram.com/joshisdesigning.in?igsh=bTk5eTg2cmtxYjdv" target="_blank" class="w-12 h-12 flex items-center justify-center bg-white border-2 border-charcoal rounded-full shadow-brutal-sm hover:-translate-y-1 hover:shadow-brutal transition-all text-charcoal hover:text-saffron">
                         <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
@@ -402,7 +589,7 @@
                     </div>
                     <div class="text-center sm:text-right">
                         <span>Badlapur, Maharashtra</span><br/>
-                        <span>Made for Growth</span>
+                        <span>© 2019 Joshi's. Made with purpose 🇮🇳</span>
                     </div>
                 </div>
             </div>
